@@ -1,4 +1,4 @@
-**# This guide is being remade #**
+# This guide is being remade #
 
 # Welcome to the SteamDeployPublic Wiki!
 
