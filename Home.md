@@ -33,11 +33,10 @@ https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/setting-up-nod
 ### Install Node App on EC2 Instance
 An easy way to get code onto an EC2 instance is to use Github. Use the following command to copy the Node app onto the EC2 instance:
 
-git clone https://github.com/alanlawrance/steam-deploy-public.git
+`git clone https://github.com/alanlawrance/steam-deploy-public.git`
 
 Install the Node app dependencies by navigating to the app folder (i.e., steam-deploy-public) and type:
-
-npm install
+`npm install`
 
 ### PM2 Configuration
 You will need PM2 to easily manage the app, you can install it with:
@@ -60,16 +59,17 @@ You will need to have a yml file and a subfolder with all the Steam configuratio
 folder called <targetname>
 
 Example:
-username: <username>
-password: <password>
-steamBuilderPath: ../steam-deploy-public
-steamcmdPath: ../steamcmd/steamcmd.sh
-appId: <app_id>
-steamBuildConfigurationPath: app_win64_dev_build.vdf <-- this file is inside the folder with the same name of this file
-steamDllFilename: Roboplant_Data/Plugins/x86_64/steam_api64.dll <-- this file is in the builded game
-useDRM: false <-- read note below
-DRMType: 0 #https://partner.steamgames.com/doc/features/drm?l=english
-execForDRM: Roboplant.exe
+`username: <username>  
+password: <password>  
+steamBuilderPath: ../steam-deploy-public  
+steamcmdPath: ../steamcmd/steamcmd.sh  
+appId: <app_id>  
+steamBuildConfigurationPath: app_win64_dev_build.vdf <-- this file is inside the folder with the same name of this file  
+steamDllFilename: Roboplant_Data/Plugins/x86_64/steam_api64.dll <-- this file is in the builded game  
+useDRM: false <-- read note below  
+DRMType: 0 #https://partner.steamgames.com/doc/features/drm?l=english  
+execForDRM: Roboplant.exe  
+`
 
 **Use of Steam DRM: this will activate the Steam internal DRM tool, but be aware that it doesn't work well with .Net application so in that case keep it disabled and use other means to add a protection layer to your game.**
 
@@ -186,7 +186,7 @@ On the next screen select the “Cloud Build” service and then “Build Succes
 
 On the next screen you will need to specify the Webhook URL, which is the URL of the EC2 instance. You can find the Public DNS (URL) for the EC2 instance on the Description tab in AWS.  Another way to get it is from the EC2 instance command line:
 
-host <ip.address>
+`host <ip.address>`
 
 You will see output that looks like 
 XXX.XXX.XXX.XXX.in-addr.arpa domain name pointer ec2-XXX-XXX-XXX-XXX.us-east-2.compute.amazonaws.com
