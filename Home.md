@@ -60,16 +60,16 @@ You will need to have a yml file and a subfolder with all the Steam configuratio
 folder called <targetname>
 
 Example:
-`username: <username>`
-`password: <password>`
-`steamBuilderPath: ../steam-deploy-public`
-`steamcmdPath: ../steamcmd/steamcmd.sh`
-`appId: <app_id>`
-`steamBuildConfigurationPath: app_win64_dev_build.vdf <-- this file is inside the folder with the same name of this file`
-`steamDllFilename: Roboplant_Data/Plugins/x86_64/steam_api64.dll <-- this file is in the builded game`
-`useDRM: false <-- read note below`
-`DRMType: 0 #https://partner.steamgames.com/doc/features/drm?l=english`
-`execForDRM: Roboplant.exe`
+`username: <username>
+password: <password>
+steamBuilderPath: ../steam-deploy-public
+steamcmdPath: ../steamcmd/steamcmd.sh
+appId: <app_id>
+steamBuildConfigurationPath: app_win64_dev_build.vdf <-- this file is inside the folder with the same name of this file
+steamDllFilename: Roboplant_Data/Plugins/x86_64/steam_api64.dll <-- this file is in the builded game
+useDRM: false <-- read note below
+DRMType: 0 #https://partner.steamgames.com/doc/features/drm?l=english
+execForDRM: Roboplant.exe`
 
 **Use of Steam DRM: this will activate the Steam internal DRM tool, but be aware that it doesn't work well with .Net application so in that case keep it disabled and use other means to add a protection layer to your game.**
 
