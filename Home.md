@@ -49,6 +49,31 @@ You can do this by installing:
 The default limit is 10MB.
 
 ## Node App Configuration
+### Configuration file
+The app will need informations for each build that triggers it, these information need to be stored into a subfolder of the app. The structure should be:
+app
+-> build
+(like in this example https://github.com/alanlawrance/steam-deploy-public/tree/master/build)
+
+You will need to have a yml file and a subfolder with all the Steam configuration files for each Target Name in the build, and should be like this:
+<targetname>.yml
+folder called <targetname>
+
+Example:
+`username: <username>`
+`password: <password>`
+`steamBuilderPath: ../steam-deploy-public`
+`steamcmdPath: ../steamcmd/steamcmd.sh`
+`appId: <app_id>`
+`steamBuildConfigurationPath: app_win64_dev_build.vdf <-- this file is inside the folder with the same name of this file`
+`steamDllFilename: Roboplant_Data/Plugins/x86_64/steam_api64.dll <-- this file is in the builded game`
+`useDRM: false <-- read note below`
+`DRMType: 0 #https://partner.steamgames.com/doc/features/drm?l=english`
+`execForDRM: Roboplant.exe`
+
+**Use of Steam DRM: this will activate the Steam internal DRM tool, but be aware that it doesn't work well with .Net application so in that case keep it disabled and use other means to add a protection layer to your game.**
+
+### Legacy approach
 The app needs Steam credentials and some other information to be able to log onto Steam and deploy the build. This information is stored in a configuration file that is specific to each Unity Cloud Build Target.  This is done by using the Target Name for the build:
 
 <targetname>.cfg
@@ -84,8 +109,6 @@ build/output
 build/content/version.txt
 steam_appid.txt
 build/content/Poly Bridge 2_Data/Plugins/x86_64/steam_api64.dll
-
-
 
 The above example assumes a directory structure like this:
 
