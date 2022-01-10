@@ -58,7 +58,7 @@ You will need to have a yml file and a subfolder with all the Steam configuratio
 <targetname>.yml
 folder called <targetname>
 
-Example:
+**Example:  **
 username: <username>  
 password: <password>  
 steamBuilderPath: ../steam-deploy-public  
