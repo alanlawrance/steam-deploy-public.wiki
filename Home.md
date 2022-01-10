@@ -241,4 +241,4 @@ To resume after logging back in type screen -r
 ## Updating Node App on EC2 Instance
 When changes are checked into the Git repo, you can pull those changes onto the EC2 instance and restart the app.  Pull the latest changes using:
 
-git pull origin
+`git pull origin`
