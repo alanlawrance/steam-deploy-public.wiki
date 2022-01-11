@@ -65,7 +65,7 @@ steamBuilderPath: ../steam-deploy-public
 steamcmdPath: ../steamcmd/steamcmd.sh  
 appId: <app_id>  
 steamBuildConfigurationPath: app_win64_dev_build.vdf <-- this file is inside the folder with the same name of this file  
-steamDllFilename: Roboplant_Data/Plugins/x86_64/steam_api64.dll <-- this file is in the builded game  
+steamDllFilename: Roboplant_Data/Plugins/x86_64/steam_api64.dll <-- this file is in the built game  
 useDRM: false <-- read note below  
 DRMType: 0 #https://partner.steamgames.com/doc/features/drm?l=english  
 execForDRM: Roboplant.exe  
@@ -73,9 +73,7 @@ execForDRM: Roboplant.exe
 **Use of Steam DRM: this will activate the Steam internal DRM tool, but be aware that it doesn't work well with .Net application so in that case keep it disabled and use other means to add a protection layer to your game.**
 
 ### Legacy approach
-The app needs Steam credentials and some other information to be able to log onto Steam and deploy the build. This information is stored in a configuration file that is specific to each Unity Cloud Build Target.  This is done by using the Target Name for the build:
-
-<targetname>.cfg
+The app needs Steam credentials and some other information to be able to log onto Steam and deploy the build. This information is stored in a configuration file that is specific to each Unity Cloud Build Target.  This is done by using the Target Name for the build in the filename.
 
 For example, if the Unity Cloud Build Target Name in win64-master, then the configuration is loaded from win64-master.cfg.  The Node app ignores the BuildSuccess event if a matching cfg isn’t found.
 
