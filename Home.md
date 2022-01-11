@@ -55,7 +55,7 @@ https://github.com/alanlawrance/steam-deploy-public/tree/master/build
 
 Each yml file requires a subdirectory named the same as the configuration file, which contains the Steam configuration files for that build target. For example, if the build target is named win64-master, you would have:
 
-win64-master.yml
+win64-master.yml  
 win64-master/
 
 **Example yml file**  
