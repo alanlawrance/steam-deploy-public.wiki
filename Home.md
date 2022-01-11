@@ -49,16 +49,14 @@ The default limit is 10MB.
 
 ## Node App Configuration
 ### Configuration file
-Each target in Unity Cloud build needs an associated yml file that contains information on how to package it and upload it to Steam. The yml configuration files need to be in a subdirectory named build:
+Each target in Unity Cloud build needs an associated yml file that contains information on how to package it and upload it to Steam. The yml configuration files need to be in a subdirectory named build, like in the following example:
 
-app
--> build
-(like in this example https://github.com/alanlawrance/steam-deploy-public/tree/master/build)
+https://github.com/alanlawrance/steam-deploy-public/tree/master/build
 
-You will need to have a yml file and a subfolder with all the Steam configuration files for each Target Name in the build, and should be like this:
+Each yml file requires a subdirectory named the same as the configuration file, which contains the Steam configuration files for that build target. For example, if the build target is named win64-master, you would have:
 
-<targetname>.yml
-folder named <targetname>
+win64-master.yml
+win64-master/
 
 **Example yml file**  
 username: <username>  
