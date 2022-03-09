@@ -123,58 +123,6 @@ depot_build_*.vdf
 
 Place these in the build directory, e.g., steam-deploy-public\build
 
-The app_build file has a line for “setlive” that allows for activation on a specific branch. Note this is not allowed to be the default branch (Steam restriction).
-
-app_build example:
-"appbuild"
-{
-    "Appid"    "Your App Id"
-    "Desc"        "Your Game Name"
-    "Buildoutput"    ".\output\" 
-    "Contentroot"    ""
-    "setlive"        ""
-    "preview"         "0"
-    "local"        ""
-    
-    "depots"
-    {
-        "1234568" "depot_build_1234568.vdf"
-    }
-}
-
-depot_build example:
-"DepotBuildConfig"
-{
-    // Set your assigned depot ID here
-    "DepotID" "1234568"
-
-    // Set a root for all content.
-    // All relative paths specified below (LocalPath in FileMapping entries, and FileExclusion paths)
-    // will be resolved relative to this root.
-    // If you don't define ContentRoot, then it will be assumed to be
-    // the location of this script file, which probably isn't what you want
-    "ContentRoot"    ".\content\"
-
-    // include all files recursivley
-  "FileMapping"
-  {
-      // This can be a full path, or a path relative to ContentRoot
-    "LocalPath" "*"
-    
-    // This is a path relative to the install folder of your game
-    "DepotPath" "."
-    
-    // If LocalPath contains wildcards, setting this means that all
-    // matching files within subdirectories of LocalPath will also
-    // be included.
-    "recursive" "1"
-  }
-
-    // but exclude all symbol files  
-    // This can be a full path, or a path relative to ContentRoot
-  "FileExclusion" "*.pdb"
-}
-
 ## Configuring Unity Cloud Build
 Now that we have a Node server set up that can receive messages from Unity Cloud build, the next step is to configure Unity Cloud build to POST a BuildSucess message.
 
